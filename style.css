@@ -62,25 +62,106 @@ body {
 }
 
 .pickerFrame {
-  padding: 16px;
+  padding: 16px 14px;
   border-radius: 18px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 244, 252, 0.92));
   border: 1px solid var(--line);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.timeInput {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: clamp(34px, 13vw, 56px);
+.pickerFrame.active {
+  background: linear-gradient(180deg, rgba(76, 131, 255, 0.28), rgba(76, 131, 255, 0.18));
+  border-color: rgba(116, 159, 255, 0.78);
+  box-shadow: 0 0 0 3px rgba(76, 131, 255, 0.16);
+}
+
+.wheelPicker {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  height: 224px;
+}
+
+.wheelWindow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 52px;
+  transform: translateY(-50%);
+  border-top: 1px solid rgba(76, 131, 255, 0.45);
+  border-bottom: 1px solid rgba(76, 131, 255, 0.45);
+  background: rgba(76, 131, 255, 0.12);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.wheelColumn {
+  position: relative;
+  height: 224px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding: 86px 0;
+  -ms-overflow-style: none;
+}
+
+.wheelColumn::-webkit-scrollbar {
+  display: none;
+}
+
+.wheelFade::before,
+.wheelFade::after,
+.wheelColumn::before,
+.wheelColumn::after {
+  content: "";
+  position: sticky;
+  display: block;
+  height: 0;
+}
+
+.wheelColumn::before {
+  top: 0;
+  box-shadow: 0 0 26px 26px rgba(255, 255, 255, 0.72);
+}
+
+.wheelColumn::after {
+  bottom: 0;
+  box-shadow: 0 0 26px 26px rgba(255, 255, 255, 0.72);
+}
+
+.wheelItem {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: clamp(30px, 11vw, 48px);
   font-weight: 300;
-  letter-spacing: -0.06em;
-  text-align: center;
-  outline: none;
-  color-scheme: dark;
+  letter-spacing: -0.05em;
+  color: rgba(0, 0, 0, 0.72);
+  text-shadow: none;
+  transition: color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.wheelItem.active {
+  color: #000000;
+  opacity: 1;
+  transform: scale(1.08);
+  text-shadow: none;
+}
+
+.wheelColumn .wheelItem:not(.active) {
+  opacity: 0.92;
+}
+
+.wheelSeparator {
+  font-size: clamp(30px, 10vw, 44px);
+  font-weight: 300;
+  color: #000000;
 }
 
 .actions {

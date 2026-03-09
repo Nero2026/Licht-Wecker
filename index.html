@@ -14,13 +14,18 @@
       <p class="screenTitle">Licht-Wecker</p>
       <p id="alarmPreview" class="alarmPreview">--:--</p>
 
-      <div class="pickerFrame">
-        <input id="alarmTime" class="timeInput" type="time" step="60" value="07:00">
+      <div id="pickerFrame" class="pickerFrame">
+        <div class="wheelPicker" aria-label="Uhrzeit waehlen">
+          <div class="wheelWindow" aria-hidden="true"></div>
+          <div id="hourWheel" class="wheelColumn" aria-label="Stunden"></div>
+          <div class="wheelSeparator">:</div>
+          <div id="minuteWheel" class="wheelColumn" aria-label="Minuten"></div>
+        </div>
       </div>
 
       <div class="actions">
         <button id="saveBtn" class="primaryBtn" type="button">Wecker speichern</button>
-        <button id="clearBtn" class="ghostBtn" type="button">Loeschen</button>
+        <button id="clearBtn" class="ghostBtn" type="button">Löschen</button>
       </div>
     </section>
   </main>
