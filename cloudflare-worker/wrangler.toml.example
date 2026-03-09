@@ -1,0 +1,16 @@
+name = "licht-wecker-worker"
+main = "src/index.js"
+compatibility_date = "2026-03-09"
+
+[[kv_namespaces]]
+binding = "ALARM_STATE"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[vars]
+DEFAULT_TIMEZONE = "Europe/Zurich"
+SHELLY_PROXY_URL = "https://beleuchtung-secure-worker.remo-bossart.workers.dev"
+SHELLY_DEVICE_KEY = "test-shelly"
+ALLOWED_ORIGIN = "https://YOUR_GITHUB_USERNAME.github.io"
+
+[triggers]
+crons = ["* * * * *"]

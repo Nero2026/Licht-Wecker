@@ -1,0 +1,10 @@
+{
+  "name": "Licht-Wecker",
+  "short_name": "Wecker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ef",
+  "theme_color": "#f38b00",
+  "lang": "de-CH",
+  "icons": []
+}

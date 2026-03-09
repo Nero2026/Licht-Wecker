@@ -1,0 +1,123 @@
+:root {
+  --bg: #0b1220;
+  --bg-accent: #16254a;
+  --card: rgba(17, 27, 49, 0.9);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #e9eefc;
+  --muted: #a9b6da;
+  --accent: #4c83ff;
+  --accent-strong: #325fd0;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 700px at 30% 0%, var(--bg-accent) 0%, var(--bg) 55%);
+}
+
+.appShell {
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: 18px 14px;
+}
+
+.alarmCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.alarmCard {
+  padding: 18px;
+  min-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screenTitle {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.alarmPreview {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: clamp(54px, 18vw, 82px);
+  line-height: 0.95;
+  font-weight: 300;
+  letter-spacing: -0.08em;
+}
+
+.pickerFrame {
+  padding: 16px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--line);
+}
+
+.timeInput {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(34px, 13vw, 56px);
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  text-align: center;
+  outline: none;
+  color-scheme: dark;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.primaryBtn,
+.ghostBtn {
+  min-height: 58px;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  border: 1px solid var(--line);
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  color: var(--text);
+}
+
+.ghostBtn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+@media (max-width: 420px) {
+  .appShell {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

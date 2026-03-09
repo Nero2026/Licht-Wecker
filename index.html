@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f38b00">
+  <title>Licht-Wecker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="appShell">
+    <section class="alarmCard">
+      <p class="screenTitle">Licht-Wecker</p>
+      <p id="alarmPreview" class="alarmPreview">--:--</p>
+
+      <div class="pickerFrame">
+        <input id="alarmTime" class="timeInput" type="time" step="60" value="07:00">
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="primaryBtn" type="button">Wecker speichern</button>
+        <button id="clearBtn" class="ghostBtn" type="button">Loeschen</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
